@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Алекс - Решебник</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            --danger-gradient: linear-gradient(90deg, #dc3545 0%, #c82333 100%);
+            --success-gradient: linear-gradient(90deg, #28a745 0%, #218838 100%);
+            --bg-color: #ffffff;
+            --chat-bg: #f0f4ff;
+            --text-color: #333333;
+            --input-bg: #ffffff;
+            --input-border: #dddddd;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --header-bg: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            --section-bg: #f8f9fa;
+        }
+        
+        .dark-mode {
+            --primary-gradient: linear-gradient(90deg, #6b8de6 0%, #2a3a6b 100%);
+            --danger-gradient: linear-gradient(90deg, #ff6b6b 0%, #ee5a52 100%);
+            --success-gradient: linear-gradient(90deg, #20c997 0%, #1a9d7a 100%);
+            --bg-color: #1a1a2e;
+            --chat-bg: #16213e;
+            --text-color: #e6e6e6;
+            --input-bg: #0f3460;
+            --input-border: #2d4059;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --header-bg: linear-gradient(90deg, #2d4059 0%, #1a1a2e 100%);
+            --section-bg: #0f3460;
+        }
+        
+        body {
+            background: var(--bg-color);
+            min-height: 100vh;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            padding: 15px 20px;
+            background: var(--header-bg);
+            color: white;
+            text-align: center;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(30deg);
+        }
+        
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        
+        .control-panel {
+            padding: 10px 15px;
+            background-color: var(--section-bg);
+            border-bottom: 1px solid var(--input-border);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .settings-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .left-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .right-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .input-group {
+            min-width: 150px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 2px solid var(--input-border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b6cb7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 12px;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+        
+        button {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 36px;
+        }
+        
+        button:hover, button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(75, 108, 183, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .clear-btn {
+            background: var(--danger-gradient);
+            font-size: 13px;
+        }
+        
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            -webkit-overflow-scrolling: touch;
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+        
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .dark-mode .chat-messages::-webkit-scrollbar-track {
+            background: #2d4059;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 10px;
+        }
+        
+        .dark-mode .chat-messages::-webkit-scrollbar-thumb {
+            background: #4b6cb7;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+        
+        .message {
+            display: flex;
+            flex-direction: column;
+            max-width: 90%;
+            animation: fadeIn 0.3s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            align-self: flex-end;
+        }
+        
+        .ai-message {
+            align-self: flex-start;
+        }
+        
+        .message-content {
+            padding: 12px 15px;
+            border-radius: 15px;
+            line-height: 1.5;
+            font-size: 15px;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .typing-message .message-content {
+            background-color: var(--chat-bg);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message .message-content {
+            background: var(--primary-gradient);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-message .message-content {
+            background-color: var(--chat-bg);
+            color: var(--text-color);
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        .message-header i {
+            font-size: 14px;
+        }
+        
+        .input-area {
+            display: flex;
+            gap: 8px;
+            padding: 12px 15px;
+            border-top: 1px solid var(--input-border);
+            background-color: var(--bg-color);
+            flex-shrink: 0;
+            align-items: flex-end;
+            transition: all 0.3s ease;
+        }
+        
+        #userInput {
+            flex: 1;
+            padding: 12px 14px;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            font-size: 15px;
+            resize: none;
+            min-height: 46px;
+            max-height: 120px;
+            transition: all 0.3s;
+            line-height: 1.4;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+        }
+        
+        #userInput:focus {
+            outline: none;
+            border-color: #4b6cb7;
+            box-shadow: 0 0 0 3px rgba(75, 108, 183, 0.2);
+        }
+        
+        .input-buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        #uploadPhotoBtn {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+        
+        #uploadPhotoBtn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+        }
+        
+        #uploadPhotoBtn i {
+            font-size: 18px;
+        }
+        
+        #sendBtn {
+            height: 46px;
+            width: 46px;
+            padding: 0;
+            border-radius: 50%;
+            flex: 0 0 auto;
+        }
+        
+        #sendBtn i {
+            font-size: 16px;
+        }
+        
+        .hidden-file-input {
+            display: none;
+        }
+        
+        .image-preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 10px 15px;
+            width: calc(100% - 30px);
+            display: none;
+            background-color: var(--section-bg);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed var(--input-border);
+        }
+        
+        .uploaded-image {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 6px;
+            object-fit: contain;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 8px;
+        }
+        
+        .remove-image-btn {
+            padding: 6px 12px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-image-btn:hover {
+            background: #c82333;
+        }
+        
+        .loading {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: var(--chat-bg);
+            border-radius: 10px;
+            margin: 0 15px 10px;
+            align-self: flex-start;
+            width: fit-content;
+            max-width: 90%;
+            transition: all 0.3s ease;
+        }
+        
+        .loading.show {
+            display: flex;
+        }
+        
+        .loading-dots {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #4b6cb7;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes pulse {
+            0%, 60%, 100% { opacity: 0.4; transform: scale(0.9); }
+            30% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .typing-cursor {
+            display: inline-block;
+            width: 5px;
+            height: 14px;
+            background-color: #4b6cb7;
+            margin-left: 2px;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            margin-left: 6px;
+        }
+        
+        .typing-indicator span {
+            width: 4px;
+            height: 4px;
+            background-color: #4b6cb7;
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+        
+        .typing-indicator span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .typing-indicator span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        @keyframes typingBounce {
+            0%, 80%, 100% { 
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+            40% { 
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 11px;
+            color: var(--text-color);
+            opacity: 0.7;
+            background-color: var(--bg-color);
+            border-top: 1px solid var(--input-border);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .credits {
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+        
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .mobile-modal {
+            background: var(--bg-color);
+            border-radius: 12px;
+            padding: 15px;
+            max-width: 350px;
+            width: 100%;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .math-equation {
+            background: var(--section-bg);
+            padding: 10px;
+            border-radius: 6px;
+            margin: 6px 0;
+            font-family: 'Times New Roman', serif;
+            border-left: 2px solid #4b6cb7;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .math-fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 2px;
+        }
+        
+        .math-numerator, .math-denominator {
+            padding: 0 3px;
+        }
+        
+        .math-divider {
+            width: 100%;
+            height: 1px;
+            background: var(--text-color);
+            margin: 1px 0;
+        }
+        
+        @media (min-width: 768px) {
+            header {
+                padding: 20px 30px;
+            }
+            
+            .control-panel {
+                padding: 15px 30px;
+            }
+            
+            .chat-messages {
+                padding: 20px 30px;
+            }
+            
+            .input-area {
+                padding: 15px 30px;
+                gap: 10px;
+            }
+            
+            #userInput {
+                min-height: 50px;
+                padding: 14px 16px;
+                font-size: 16px;
+            }
+            
+            #uploadPhotoBtn, #sendBtn {
+                width: 50px;
+                height: 50px;
+            }
+            
+            #uploadPhotoBtn i, #sendBtn i {
+                font-size: 18px;
+            }
+            
+            .input-group {
+                min-width: 180px;
+            }
+            
+            select {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+            
+            button {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            
+            .clear-btn {
+                font-size: 14px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 15px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .settings-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .left-controls, .right-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .input-group {
+                min-width: 140px;
+            }
+            
+            label {
+                font-size: 11px;
+            }
+            
+            select {
+                font-size: 13px;
+                padding: 6px 8px;
+            }
+            
+            button {
+                font-size: 13px;
+                padding: 6px 10px;
+            }
+            
+            .clear-btn {
+                font-size: 12px;
+            }
+            
+            .message {
+                max-width: 95%;
+            }
+            
+            .message-content {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+            
+            .input-area {
+                padding: 10px;
+            }
+            
+            #userInput {
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+        }
+        
+        input, textarea, select {
+            font-size: 16px !important;
+        }
+        
+        .touch-button {
+            min-height: 44px;
+            min-width: 44px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div>
+                    <h1><i class="fas fa-brain"></i> Алекс - Решебник</h1>
+                    <p class="subtitle">Решение задач по фото, ответы на вопросы и помощь с учебой</p>
+                </div>
+                <div style="width: 40px;"></div>
+            </div>
+        </header>
+        
+        <div class="control-panel">
+            <div class="settings-row">
+                <div class="left-controls">
+                    <div class="input-group">
+                        <label for="maxTokens"><i class="fas fa-ruler"></i> Длина ответа</label>
+                        <select id="maxTokens">
+                            <option value="300">Короткий</option>
+                            <option value="600" selected>Стандартный</option>
+                            <option value="1000">Подробный</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="temperature"><i class="fas fa-thermometer-half"></i> Креативность</label>
+                        <select id="temperature">
+                            <option value="0.2">Точный</option>
+                            <option value="0.5" selected>Сбалансированный</option>
+                            <option value="0.8">Креативный</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="right-controls">
+                    <button class="clear-btn" id="clearHistoryBtn">
+                        <i class="fas fa-trash"></i> Очистить чат
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    <div class="message-header">
+                        <i class="fas fa-robot"></i> Алекс
+                    </div>
+                    <div class="message-content">
+                        Привет! Я Алекс - твой помощник для решения задач. 
+                        <br><br>
+                        💡 <strong>Что я умею:</strong>
+                        <br>
+                        • Решать задачи по фото (математика, русский, английский и др.)
+                        <br>
+                        • Отвечать на вопросы по любым предметам
+                        <br>
+                        • Объяснять сложные темы простыми словами
+                        <br><br>
+                        📸 <strong>Просто нажмите на красную кнопку камеры для загрузки фото с задачей!</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="loading" id="loadingIndicator">
+                <div class="loading-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <span>Алекс думает...</span>
+            </div>
+            
+            <div class="image-preview-container" id="imagePreviewContainer">
+                <img id="uploadedImage" class="uploaded-image" alt="Предпросмотр">
+                <button class="remove-image-btn" id="removeImageBtn">
+                    <i class="fas fa-times"></i> Удалить фото
+                </button>
+            </div>
+            
+            <div class="input-area">
+                <textarea id="userInput" placeholder="Задайте вопрос или опишите задачу... (Enter для отправки)" class="touch-button"></textarea>
+                <div class="input-buttons">
+                    <button id="uploadPhotoBtn" class="touch-button" title="Загрузить фото">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button id="sendBtn" class="touch-button" title="Отправить сообщение">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <input type="file" id="fileInput" class="hidden-file-input" accept="image/*" capture="environment">
+            </div>
+        </div>
+        
+        <footer>
+            <p>Алекс - умный помощник для учебы</p>
+            <p class="credits">Решает задачи по всем предметам, включая решение по фото</p>
+        </footer>
+    </div>
+
+    <script>
+        // ================================================
+        // НАСТРОЙКИ API
+        // ================================================
+        const OPENROUTER_API_KEY = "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";
+        // Бесплатная модель для текста
+        const TEXT_MODEL = "google/gemma-3-27b-it:free";
+        // Платная модель для фото
+        const VISION_MODEL = "google/gemini-2.5-flash";
+        // ================================================
+        
+        // Глобальные переменные
+        let currentTypingMessage = null;
+        let isTypingActive = false;
+        let uploadedImage = null;
+        let imageBase64 = null;
+        let conversationHistory = [];
+        let userName = localStorage.getItem('userName') || '';
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        // Инициализация темы
+        function initTheme() {
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        }
+        
+        // Переключение темы
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            localStorage.setItem('darkMode', isDarkMode);
+            initTheme();
+        }
+        
+        // Загрузка сохраненных настроек и истории
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Алекс запущен');
+            
+            initTheme();
+            
+            // Загрузка сохраненных настроек
+            const savedMaxTokens = localStorage.getItem('alexMaxTokens');
+            const savedTemperature = localStorage.getItem('alexTemperature');
+            const savedHistory = localStorage.getItem('conversationHistory');
+            
+            if (savedMaxTokens) document.getElementById('maxTokens').value = savedMaxTokens;
+            if (savedTemperature) document.getElementById('temperature').value = savedTemperature;
+            
+            if (savedHistory) {
+                try {
+                    conversationHistory = JSON.parse(savedHistory);
+                    restoreChatHistory();
+                } catch(e) {
+                    console.error('Ошибка загрузки истории:', e);
+                    conversationHistory = [];
+                }
+            }
+            
+            // Назначение обработчиков событий
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            document.getElementById('maxTokens').addEventListener('change', function() {
+                localStorage.setItem('alexMaxTokens', this.value);
+            });
+            
+            document.getElementById('temperature').addEventListener('change', function() {
+                localStorage.setItem('alexTemperature', this.value);
+            });
+            
+            // Кнопка очистки чата
+            document.getElementById('clearHistoryBtn').addEventListener('click', clearChatHistory);
+            
+            // Кнопка загрузки фото (красная кнопка камеры)
+            document.getElementById('uploadPhotoBtn').addEventListener('click', function() {
+                document.getElementById('fileInput').click();
+            });
+            
+            // Обработчик выбора файла
+            document.getElementById('fileInput').addEventListener('change', handleFileUpload);
+            
+            // Кнопка удаления фото
+            document.getElementById('removeImageBtn').addEventListener('click', removeUploadedImage);
+            
+            // Кнопка отправки сообщения
+            document.getElementById('sendBtn').addEventListener('click', sendMessage);
+            
+            // Отправка по Enter
+            document.getElementById('userInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Настройка textarea
+            setupTextarea();
+            
+            // Обработчик изменения размера окна
+            window.addEventListener('resize', function() {
+                setupTextarea();
+            });
+        });
+        
+        // Восстановление истории чата
+        function restoreChatHistory() {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const initialMessage = chatMessages.querySelector('.ai-message');
+            chatMessages.innerHTML = '';
+            chatMessages.appendChild(initialMessage);
+            
+            conversationHistory.forEach(msg => {
+                addMessageToChat(msg.content, msg.role === 'user' ? 'user' : 'ai', false);
+            });
+            
+            scrollToBottom();
+        }
+        
+        // Сохранение истории
+        function saveConversationHistory() {
+            localStorage.setItem('conversationHistory', JSON.stringify(conversationHistory));
+        }
+        
+        // Настройка textarea
+        function setupTextarea() {
+            const textarea = document.getElementById('userInput');
+            textarea.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+        }
+        
+        // Обработка загрузки файла
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.match('image.*')) {
+                showMobileAlert('Пожалуйста, выберите изображение (JPG, PNG, GIF)');
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) {
+                showMobileAlert('Файл слишком большой. Максимальный размер: 5MB');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                imageBase64 = e.target.result.split(',')[1];
+                uploadedImage = file;
+                
+                const imgPreview = document.getElementById('uploadedImage');
+                const previewContainer = document.getElementById('imagePreviewContainer');
+                
+                imgPreview.src = e.target.result;
+                previewContainer.style.display = 'flex';
+                
+                addMessageToChat(`📸 Загружено изображение: ${file.name} (${Math.round(file.size/1024)}KB)`, 'user');
+                
+                conversationHistory.push({
+                    role: 'user',
+                    content: `[Отправлено изображение: ${file.name}]`
+                });
+                saveConversationHistory();
+                
+                setTimeout(() => {
+                    sendMessageWithImage();
+                }, 500);
+            };
+            
+            reader.onerror = function() {
+                showMobileAlert('Ошибка при чтении файла');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // Удаление загруженного изображения
+        function removeUploadedImage() {
+            uploadedImage = null;
+            imageBase64 = null;
+            
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const imgPreview = document.getElementById('uploadedImage');
+            
+            imgPreview.src = '';
+            previewContainer.style.display = 'none';
+            document.getElementById('fileInput').value = '';
+        }
+        
+        // Отправка сообщения с изображением
+        function sendMessageWithImage() {
+            const message = "Реши задачу на фото";
+            sendMessage(message, true);
+        }
+        
+        // Очистка истории чата
+        function clearChatHistory() {
+            if (!confirm('Вы уверены, что хотите очистить всю историю чата?')) {
+                return;
+            }
+            
+            const chatMessages = document.getElementById('chatMessages');
+            const firstMessage = chatMessages.querySelector('.ai-message');
+            
+            chatMessages.innerHTML = '';
+            chatMessages.appendChild(firstMessage);
+            
+            conversationHistory = [];
+            saveConversationHistory();
+            
+            userName = '';
+            localStorage.removeItem('userName');
+            
+            removeUploadedImage();
+            
+            addMessageToChat("История чата очищена", 'ai');
+        }
+        
+        // Функция отправки сообщения
+        async function sendMessage(customMessage = null, hasImage = false) {
+            const userInput = document.getElementById('userInput');
+            let message = customMessage || userInput.value.trim();
+            
+            if (!message && !hasImage) {
+                showMobileAlert('Пожалуйста, введите сообщение или загрузите фото');
+                return;
+            }
+            
+            // Скрываем клавиатуру на мобильных устройствах
+            if (window.innerWidth < 768) {
+                userInput.blur();
+            }
+            
+            // Обработка сообщений с именем пользователя
+            const namePatterns = [
+                /меня зовут (.+)/i,
+                /мое имя (.+)/i,
+                /я (.+)/i,
+                /зовут (.+)/i
+            ];
+            
+            for (const pattern of namePatterns) {
+                const match = message.match(pattern);
+                if (match && match[1]) {
+                    userName = match[1].trim();
+                    localStorage.setItem('userName', userName);
+                }
+            }
+            
+            // Добавление сообщения пользователя в чат
+            if (!customMessage) {
+                addMessageToChat(message, 'user');
+                userInput.value = '';
+                userInput.style.height = '46px';
+            }
+            
+            // Сохранение в историю
+            conversationHistory.push({
+                role: 'user',
+                content: message
+            });
+            saveConversationHistory();
+            
+            // Показать индикатор загрузки
+            currentTypingMessage = createTypingMessage();
+            isTypingActive = true;
+            
+            try {
+                const response = await getOpenRouterResponse(message, hasImage);
+                
+                // Сохранение ответа в историю
+                conversationHistory.push({
+                    role: 'assistant',
+                    content: response
+                });
+                saveConversationHistory();
+                
+                // Показать ответ с эффектом печати
+                await typeText(response, currentTypingMessage);
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                
+                // Удалить индикатор загрузки
+                if (currentTypingMessage && currentTypingMessage.parentNode) {
+                    currentTypingMessage.remove();
+                }
+                
+                // Показать сообщение об ошибке
+                let errorMsg = "Ошибка сервера. Попробуйте позже.";
+                if (error.message.includes("User not found") || error.message.includes("401")) {
+                    errorMsg = "Ошибка доступа к AI. Пожалуйста, попробуйте позже.";
+                } else if (error.message.includes("соединения")) {
+                    errorMsg = "Проблемы с интернет-соединением. Проверьте подключение.";
+                }
+                
+                addMessageToChat(errorMsg, 'ai');
+            } finally {
+                isTypingActive = false;
+                currentTypingMessage = null;
+                
+                // Удалить фото после отправки
+                if (hasImage) {
+                    setTimeout(() => {
+                        removeUploadedImage();
+                    }, 1000);
+                }
+            }
+        }
+        
+        // Создание сообщения с печатью
+        function createTypingMessage() {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ai-message typing-message';
+            
+            const messageHeader = document.createElement('div');
+            messageHeader.className = 'message-header';
+            messageHeader.innerHTML = '<i class="fas fa-robot"></i> Алекс <div class="typing-indicator"><span></span><span></span><span></span></div>';
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.innerHTML = '<span class="typing-cursor"></span>';
+            
+            messageDiv.appendChild(messageHeader);
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            
+            scrollToBottom();
+            return messageDiv;
+        }
+        
+        // Эффект печати
+        async function typeText(text, messageElement) {
+            const contentElement = messageElement.querySelector('.message-content');
+            const cursor = contentElement.querySelector('.typing-cursor');
+            const typingIndicator = messageElement.querySelector('.typing-indicator');
+            
+            if (cursor) cursor.remove();
+            if (typingIndicator) typingIndicator.remove();
+            
+            contentElement.innerHTML = '';
+            
+            let displayedText = '';
+            const speed = window.innerWidth < 768 ? 5 : 10;
+            const chunkSize = window.innerWidth < 768 ? 1 : 2;
+            
+            for (let i = 0; i < text.length && isTypingActive; i += chunkSize) {
+                const chunk = text.substring(i, i + chunkSize);
+                displayedText += chunk;
+                contentElement.innerHTML = displayedText + '<span class="typing-cursor"></span>';
+                scrollToBottom();
+                await new Promise(resolve => setTimeout(resolve, speed + Math.random() * 5));
+            }
+            
+            contentElement.innerHTML = contentElement.innerHTML.replace('<span class="typing-cursor"></span>', '');
+            messageElement.classList.remove('typing-message');
+            contentElement.innerHTML = text;
+            
+            convertMathSymbols(contentElement);
+        }
+        
+        // Функция преобразования LaTeX
+        function convertMathSymbols(element) {
+            let html = element.innerHTML;
+            
+            // Дроби
+            html = html.replace(/\\frac{([^}]+)}{([^}]+)}/g, function(match, num, den) {
+                if (num === '1' && den === '2') return '½';
+                if (num === '1' && den === '4') return '¼';
+                if (num === '3' && den === '4') return '¾';
+                if (num === '1' && den === '3') return '⅓';
+                if (num === '2' && den === '3') return '⅔';
+                return `<span class="math-fraction"><span class="math-numerator">${num}</span><span class="math-divider"></span><span class="math-denominator">${den}</span></span>`;
+            });
+            
+            // Корни
+            html = html.replace(/\\sqrt{([^}]+)}/g, '√($1)');
+            html = html.replace(/\\sqrt\[([^\]]+)\]{([^}]+)}/g, '$1√($2)');
+            
+            // Греческие буквы
+            html = html.replace(/\\pi/g, 'π');
+            html = html.replace(/\\alpha/g, 'α');
+            html = html.replace(/\\beta/g, 'β');
+            html = html.replace(/\\gamma/g, 'γ');
+            html = html.replace(/\\delta/g, 'δ');
+            html = html.replace(/\\epsilon/g, 'ε');
+            html = html.replace(/\\theta/g, 'θ');
+            html = html.replace(/\\lambda/g, 'λ');
+            html = html.replace(/\\mu/g, 'μ');
+            html = html.replace(/\\sigma/g, 'σ');
+            html = html.replace(/\\phi/g, 'φ');
+            html = html.replace(/\\omega/g, 'ω');
+            
+            // Математические операторы
+            html = html.replace(/\\times/g, '×');
+            html = html.replace(/\\cdot/g, '·');
+            html = html.replace(/\\div/g, '÷');
+            html = html.replace(/\\pm/g, '±');
+            html = html.replace(/\\infty/g, '∞');
+            html = html.replace(/\\sum/g, '∑');
+            html = html.replace(/\\int/g, '∫');
+            
+            // Отношения
+            html = html.replace(/\\leq/g, '≤');
+            html = html.replace(/\\geq/g, '≥');
+            html = html.replace(/\\neq/g, '≠');
+            html = html.replace(/\\approx/g, '≈');
+            html = html.replace(/\\propto/g, '∝');
+            
+            // Множества
+            html = html.replace(/\\in/g, '∈');
+            html = html.replace(/\\notin/g, '∉');
+            html = html.replace(/\\subset/g, '⊂');
+            html = html.replace(/\\subseteq/g, '⊆');
+            html = html.replace(/\\emptyset/g, '∅');
+            html = html.replace(/\\forall/g, '∀');
+            html = html.replace(/\\exists/g, '∃');
+            
+            // Удаляем оставшиеся LaTeX команды
+            html = html.replace(/\\[a-zA-Z]+\{([^}]+)\}/g, '$1');
+            
+            // Математические блоки
+            html = html.replace(/(\$\$([^$]+)\$\$|\$([^$]+)\$)/g, function(match, p1, p2, p3) {
+                const equation = p2 || p3;
+                return `<div class="math-equation">${equation.replace(/\\/g, '')}</div>`;
+            });
+            
+            element.innerHTML = html;
+        }
+        
+        // Получение ответа от OpenRouter API
+        async function getOpenRouterResponse(message, hasImage = false) {
+            const maxTokens = parseInt(localStorage.getItem('alexMaxTokens') || '600');
+            const temperature = parseFloat(localStorage.getItem('alexTemperature') || '0.5');
+            
+            const url = 'https://openrouter.ai/api/v1/chat/completions';
+            
+            let systemPrompt = `Ты умный помощник для решения задач по фото, ответов на вопросы и т.д. Твое имя Алекс.
+
+Используй математические символы:
+- Дроби: ½, ¼, ¾, ⅓, ⅔
+- Греческие буквы: π, α, β, γ, δ, ε, θ, λ, μ, σ, φ, ω
+- Операторы: ×, ÷, ±, ∞, √, ∑, ∫
+- Отношения: ≤, ≥, ≠, ≈, ∝
+- Множества: ∈, ∉, ⊂, ⊆, ∅, ∀, ∃
+
+Пиши аккуратно, с отступами. Решай задачи по фото.`;
+
+            if (conversationHistory.length > 0) {
+                systemPrompt += "\n\nПредыдущие сообщения в этом чате:\n";
+                conversationHistory.slice(-10).forEach(msg => {
+                    systemPrompt += `${msg.role === 'user' ? 'Пользователь' : 'Алекс'}: ${msg.content}\n`;
+                });
+                systemPrompt += "\nОтвечай учитывая предыдущие сообщения!";
+            }
+            
+            const messages = [];
+            
+            messages.push({
+                role: "system",
+                content: systemPrompt
+            });
+            
+            conversationHistory.slice(-8).forEach(msg => {
+                messages.push({
+                    role: msg.role === 'user' ? 'user' : 'assistant',
+                    content: msg.content
+                });
+            });
+            
+            let model = TEXT_MODEL;
+            let requestBody;
+            
+            if (hasImage && imageBase64) {
+                model = VISION_MODEL;
+                
+                const imageMessage = {
+                    role: "user",
+                    content: [
+                        {
+                            type: "text",
+                            text: `Реши задачу на изображении. ${message || "Объясни решение подробно."}`
+                        },
+                        {
+                            type: "image_url",
+                            image_url: {
+                                url: `data:image/jpeg;base64,${imageBase64}`,
+                                detail: "auto"
+                            }
+                        }
+                    ]
+                };
+                
+                requestBody = {
+                    model: model,
+                    messages: [...messages, imageMessage],
+                    max_tokens: maxTokens,
+                    temperature: temperature
+                };
+            } else {
+                messages.push({
+                    role: "user",
+                    content: message
+                });
+                
+                requestBody = {
+                    model: model,
+                    messages: messages,
+                    max_tokens: maxTokens,
+                    temperature: temperature
+                };
+            }
+            
+            try {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${OPENROUTER_API_KEY.trim()}`
+                };
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(requestBody)
+                });
+                
+                if (!response.ok) {
+                    // Если платная модель для фото не работает, пробуем бесплатную текстовую
+                    if (hasImage) {
+                        console.log('Пробую текстовую модель...');
+                        return await tryTextModelForPhoto(message, maxTokens, temperature, messages);
+                    }
+                    
+                    const errorText = await response.text();
+                    console.error('Ошибка API:', errorText);
+                    
+                    if (response.status === 401) {
+                        throw new Error('Ошибка доступа к AI сервису');
+                    }
+                    
+                    throw new Error('Ошибка сервера');
+                }
+                
+                const data = await response.json();
+                
+                if (!data.choices || data.choices.length === 0) {
+                    throw new Error('Пустой ответ от AI');
+                }
+                
+                return data.choices[0].message.content.trim();
+                
+            } catch (fetchError) {
+                console.error('Ошибка fetch:', fetchError);
+                throw new Error('Ошибка соединения с сервером');
+            }
+        }
+        
+        // Fallback на текстовую модель
+        async function tryTextModelForPhoto(message, maxTokens, temperature, messages) {
+            console.log('Использую текстовую модель как fallback...');
+            
+            const url = 'https://openrouter.ai/api/v1/chat/completions';
+            
+            messages.push({
+                role: "user",
+                content: `Пользователь отправил фото с задачей. ${message || "Реши математическую задачу."}`
+            });
+            
+            const requestBody = {
+                model: TEXT_MODEL,
+                messages: messages,
+                max_tokens: maxTokens,
+                temperature: temperature
+            };
+            
+            try {
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${OPENROUTER_API_KEY.trim()}`
+                };
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: headers,
+                    body: JSON.stringify(requestBody)
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Fallback модель не сработала');
+                }
+                
+                const data = await response.json();
+                
+                if (!data.choices || data.choices.length === 0) {
+                    throw new Error('Пустой ответ');
+                }
+                
+                return data.choices[0].message.content.trim();
+                
+            } catch (error) {
+                console.error('Ошибка fallback модели:', error);
+                return "Не удалось обработать фото. Попробуйте описать задачу текстом.";
+            }
+        }
+        
+        // Добавление сообщения в чат
+        function addMessageToChat(text, sender, scroll = true) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const messageHeader = document.createElement('div');
+            messageHeader.className = 'message-header';
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            
+            let formattedText = text
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" style="color: #4b6cb7; text-decoration: none; font-weight: 500;">$1</a>')
+                .replace(/```(\w+)?\n([\s\S]*?)```/g, '<pre style="background: #f5f5f5; padding: 10px; border-radius: 6px; overflow-x: auto; margin: 8px 0; font-family: monospace; font-size: 13px;"><code>$2</code></pre>')
+                .replace(/\n/g, '<br>');
+            
+            messageContent.innerHTML = formattedText;
+            
+            convertMathSymbols(messageContent);
+            
+            messageHeader.innerHTML = sender === 'user' 
+                ? '<i class="fas fa-user"></i> Вы' 
+                : '<i class="fas fa-robot"></i> Алекс';
+            
+            messageDiv.appendChild(messageHeader);
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            
+            if (scroll) {
+                scrollToBottom();
+            }
+        }
+        
+        // Прокрутка вниз
+        function scrollToBottom() {
+            const chatMessages = document.getElementById('chatMessages');
+            setTimeout(() => {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 100);
+        }
+        
+        // Показать мобильное уведомление
+        function showMobileAlert(message) {
+            if (window.innerWidth < 768) {
+                alert(message);
+            } else {
+                const existingOverlay = document.querySelector('.mobile-overlay');
+                if (existingOverlay) {
+                    existingOverlay.remove();
+                }
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'mobile-overlay';
+                overlay.innerHTML = `
+                    <div class="mobile-modal">
+                        <h3 style="margin-bottom: 12px; font-size: 16px;"><i class="fas fa-info-circle"></i> Внимание</h3>
+                        <p style="margin-bottom: 15px; font-size: 14px;">${message}</p>
+                        <button onclick="this.parentElement.parentElement.remove()" style="background: #4b6cb7; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">
+                            OK
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(overlay);
+                
+                setTimeout(() => {
+                    if (overlay.parentNode) {
+                        overlay.remove();
+                    }
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
